@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>multipsidade • Julie Santos | Psicologia Fenomenológica</title>
+  <meta name="description" content="Uma psicologia que acolhe a sua experiência. Psicoterapia fenomenológica para adolescentes e adultos com Julie Santos • Psicóloga (@multipsidade)."/>
+
+  <!-- Google Fonts: Playfair Display + Montserrat (Tipografia Oficial do Guia de Marca) -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet"/>
+
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: "#1F3A5F",    // Cor Primária Oficial
+              medium: "#3E6FA3",  // Cor Secundária Oficial
+              soft: "#A9C7E8",    // Azul Suave Oficial
+              ice: "#F4F7FB",     // Fundo Off-White Oficial
+              lilac: "#DCD6F7",   // Toque aquarela da espiral
+              warm: "#EBD9B4",    // Harmonia com a arte de fundo
+              moss: "#7B9A96",    // Harmonia ondas da arte de fundo
+              pure: "#FFFFFF"
+            }
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "2xl": "1.75rem",
+            "3xl": "2.25rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            headline: ["'Playfair Display'", "Georgia", "serif"],
+            display: ["'Playfair Display'", "Georgia", "serif"],
+            body: ["'Montserrat'", "sans-serif"],
+            label: ["'Montserrat'", "sans-serif"]
+          },
+          boxShadow: {
+            'glass': '0 20px 50px rgba(31, 58, 95, 0.08)',
+            'bento': '0 12px 32px -4px rgba(31, 58, 95, 0.07), 0 4px 12px -2px rgba(62, 111, 163, 0.05)',
+            'glow': '0 0 35px rgba(169, 199, 232, 0.45)'
+          }
+        },
+      },
+    }
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+
+    /* Fundo artístico fixo com Gemini_Generated_Image_xozbw6xozbw6xozb.jpg */
+    .artistic-page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: url('./Gemini_Generated_Image_xozbw6xozbw6xozb.jpg');
+      background-size: cover;
+      background-position: center bottom;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      transition: opacity 0.5s ease, filter 0.5s ease;
+    }
+
+    /* Camada de véu translúcido nas cores #F4F7FB e #A9C7E8 da marca para equilibrar leitura e arte */
+    .artistic-bg-veil {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba(244, 247, 251, 0.86) 0%,
+        rgba(244, 247, 251, 0.76) 35%,
+        rgba(244, 247, 251, 0.82) 70%,
+        rgba(244, 247, 251, 0.88) 100%
+      );
+      backdrop-filter: blur(1.5px);
+      transition: background 0.5s ease, backdrop-filter 0.5s ease;
+    }
+
+    /* Modo Contemplação da Arte (revela mais a textura de ondas e andorinhas) */
+    body.art-focus-mode .artistic-bg-veil {
+      background: linear-gradient(
+        180deg,
+        rgba(244, 247, 251, 0.45) 0%,
+        rgba(244, 247, 251, 0.28) 50%,
+        rgba(244, 247, 251, 0.48) 100%
+      );
+      backdrop-filter: blur(0px);
+    }
+
+    /* Animação suave da espiral aquarela */
+    @keyframes slowSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.04); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    .animate-spiral {
+      animation: slowSpin 38s linear infinite;
+    }
+
+    /* Respiração Guiada */
+    @keyframes breathingPulse {
+      0%, 100% { transform: scale(0.88); opacity: 0.65; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    .animate-breathing {
+      animation: breathingPulse 8s ease-in-out infinite;
+    }
+
+    /* Flutuação suave */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Moldura em Arco Editorial */
+    .arch-mask {
+      border-radius: 9999px 9999px 1.75rem 1.75rem;
+    }
+
+    /* Estilo dos livros empilhados interativos do Guia de Marca */
+    .book-spine {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .book-spine:hover {
+      transform: translateX(10px);
+    }
+    .book-spine.active {
+      transform: translateX(12px);
+      background-color: #1F3A5F;
+      color: #F4F7FB;
+      border-color: #1F3A5F;
+    }
+
+    /* Scrollbar delicada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F7FB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A9C7E8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3E6FA3;
+    }
+
+    /* Reveal on scroll */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="text-brand-navy font-body antialiased selection:bg-brand-soft selection:text-brand-navy relative overflow-x-hidden min-h-screen">
+
+  <!-- FUNDO ARTÍSTICO SOLICITADO (Gemini_Generated_Image_xozbw6xozbw6xozb.jpg) -->
+  <div class="artistic-page-bg" id="art-bg" aria-hidden="true"></div>
+  <div class="artistic-bg-veil" id="art-veil" aria-hidden="true"></div>
+
+  <!-- BOTÃO FLUTUANTE DE CONTEMPLAÇÃO DO FUNDO ARTÍSTICO -->
+  <div class="fixed bottom-5 left-5 z-40 flex items-center gap-2">
+    <button
+      onclick="toggleArtMode()"
+      id="art-toggle-btn"
+      title="Alternar intensidade da arte de fundo (Ondas & Andorinhas)"
+      class="group flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/90 hover:bg-brand-navy text-brand-navy hover:text-white backdrop-blur-md border border-brand-soft/60 shadow-bento text-xs font-medium transition-all duration-300"
+    >
+      <span class="material-symbols-outlined text-[18px] text-brand-medium group-hover:text-brand-soft transition-colors">palette</span>
+      <span id="art-toggle-label">Realçar Arte de Fundo</span>
+    </button>
+  </div>
+
+  <!-- BOTÃO FLUTUANTE DE WHATSAPP / ESCUTA -->
+  <a
+    href="#agendamento"
+    aria-label="Agendar Sessão"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-5 py-3 rounded-full bg-brand-navy hover:bg-brand-medium text-white shadow-xl hover:shadow-2xl transition-all duration-300 group"
+  >
+    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+    <span class="material-symbols-outlined text-[19px]">calendar_month</span>
+    <span class="text-xs font-semibold tracking-wider hidden sm:inline">Agendar Escuta</span>
+  </a>
+
+  <!-- ================= TOP NAVIGATION BAR ================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-xl border-b border-brand-soft/30 shadow-xs transition-all duration-300" id="navbar">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between">
+      <!-- Brand Logo Oficial (Imagem Anexada + Nome Julie Santos) -->
+      <a aria-label="multipsidade Home" class="flex items-center gap-3.5 group focus:outline-none" href="#">
+        <div class="relative w-12 h-12 rounded-full overflow-hidden bg-white shadow-xs border border-brand-soft/40 flex items-center justify-center p-0.5">
+          <img
+            alt="Logo Multipsidade Espiral"
+            class="w-full h-full object-cover scale-125 group-hover:rotate-12 transition-transform duration-700"
+            src="./Gemini_Generated_Image_6h1gda6h1gda6h1g.jpg"
+          />
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-2xl font-normal tracking-tight text-brand-navy leading-none">
+            multipsidade
+          </span>
+          <span class="font-body text-[10px] font-medium tracking-[0.18em] text-brand-medium uppercase mt-1">
+            Julie Santos • Psicóloga
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7">
+        <a class="text-brand-navy font-semibold border-b-2 border-brand-medium pb-0.5 font-body text-xs tracking-wider uppercase transition-colors" href="#inicio">Início</a>
+        <a class="text-brand-navy/75 hover:text-brand-navy font-medium transition-colors duration-200 font-body text-xs tracking-wider uppercase" href="#abordagem">Abordagem</a>
+        <a class="text-brand-navy/75 hover:text-brand-navy font-medium transition-colors duration-200 font-body text-xs tracking-wider uppercase" href="#territorios">Territórios</a>
+        <a class="text-brand-navy/75 hover:text-brand-navy font-medium transition-colors duration-200 font-body text-xs tracking-wider uppercase" href="#pausa">Pausa & Escuta</a>
+        <a class="text-brand-navy/75 hover:text-brand-navy font-medium transition-colors duration-200 font-body text-xs tracking-wider uppercase" href="#para-quem">Terapia</a>
+        <a class="text-brand-navy/75 hover:text-brand-navy font-medium transition-colors duration-200 font-body text-xs tracking-wider uppercase" href="#destaques">@multipsidade</a>
+      </nav>
+
+      <!-- Trailing Action Buttons -->
+      <div class="flex items-center gap-3">
+        <a
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-brand-medium hover:text-brand-navy border border-brand-soft/60 bg-brand-ice/70 rounded-full transition-all hover:bg-brand-soft/25"
+          href="https://www.instagram.com/multipsidade/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="material-symbols-outlined text-[16px]">photo_camera</span>
+          <span>@multipsidade</span>
+        </a>
+        <a
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-navy hover:bg-brand-medium text-white text-xs font-semibold tracking-wider uppercase transition-all duration-200 active:scale-[0.98] shadow-sm hover:shadow-md"
+          href="#agendamento"
+        >
+          <span>Agendar Sessão</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-24 md:pt-28">
+
+    <!-- ================= HERO SECTION (BENTO EDITORIAL + FUNDO ARTÍSTICO) ================= -->
+    <section class="relative px-5 sm:px-8 pt-6 pb-20 md:py-16 overflow-hidden" id="inicio">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Bento Grid Principal Inspirado na Referência Editorial & Guia de Marca -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+          <!-- COLUNA PRINCIPAL HERO (7 Colunas) -->
+          <div class="lg:col-span-7 bg-white/88 backdrop-blur-xl rounded-[2rem] p-8 sm:p-12 border border-white/80 shadow-bento flex flex-col justify-between relative overflow-hidden">
+            <!-- Marca d'água sutil da espiral ao fundo do card -->
+            <img
+              src="./Gemini_Generated_Image_6h1gda6h1gda6h1g.jpg"
+              alt=""
+              aria-hidden="true"
+              class="absolute -right-24 -bottom-24 w-96 h-96 object-cover opacity-15 pointer-events-none rounded-full animate-spiral"
+            />
+
+            <div>
+              <!-- Tagline Oficial do Guia de Marca -->
+              <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-brand-ice border border-brand-soft/50 mb-7">
+                <span class="w-2 h-2 rounded-full bg-brand-medium animate-pulse"></span>
+                <span class="font-body text-[11px] font-semibold tracking-[0.2em] text-brand-navy uppercase">
+                  Diferentes partes. A mesma essência.
+                </span>
+              </div>
+
+              <!-- Título Principal Solicitado -->
+              <h1 class="font-headline text-4xl sm:text-5xl xl:text-[3.4rem] text-brand-navy font-normal leading-[1.15] tracking-tight mb-6">
+                Uma psicologia que acolhe a sua <span class="italic font-normal text-brand-medium">experiência</span>
+              </h1>
+
+              <!-- Linha divisória minimalista do Guia de Marca -->
+              <div class="w-16 h-[1.5px] bg-brand-medium/60 mb-6"></div>
+
+              <!-- Primeiro Parágrafo Integral Solicitado -->
+              <p class="font-body text-base sm:text-lg text-brand-navy/85 font-normal leading-relaxed max-w-2xl mb-8">
+                A abordagem fenomenológica parte de um olhar atento para a maneira como cada pessoa vive, sente e atribui significado às suas experiências.
+              </p>
+            </div>
+
+            <!-- Botões de Ação & Selos de Pilares -->
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center gap-4 mb-8">
+                <a
+                  class="px-7 py-4 rounded-full bg-brand-navy text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:bg-brand-medium transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2.5"
+                  href="#abordagem"
+                >
+                  <span>Compreender a Abordagem</span>
+                  <span class="material-symbols-outlined text-[18px]">south_east</span>
+                </a>
+                <a
+                  class="px-6 py-4 rounded-full border border-brand-navy/25 bg-brand-ice/60 hover:bg-white text-brand-navy text-xs sm:text-sm font-medium tracking-wider uppercase transition-all duration-300 flex items-center gap-2"
+                  href="#pausa"
+                >
+                  <span class="material-symbols-outlined text-[18px] text-brand-medium">self_improvement</span>
+                  <span>Momento de Pausa</span>
+                </a>
+              </div>
+
+              <!-- Pilares do Guia de Marca -->
+              <div class="pt-6 border-t border-brand-soft/30 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-semibold tracking-[0.16em] text-brand-medium uppercase">
+                <span>Ciência</span>
+                <span class="text-brand-soft">•</span>
+                <span>Escuta</span>
+                <span class="text-brand-soft">•</span>
+                <span>Autenticidade</span>
+                <span class="text-brand-soft">•</span>
+                <span>Multiplicidade</span>
+                <span class="text-brand-soft">•</span>
+                <span>Bem-Estar</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUNA DIREITA HERO: LOGO OFICIAL & JANELA ARTÍSTICA (5 Colunas) -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+
+            <!-- Card Logo Principal & Identidade Multipsidade -->
+            <div class="bg-white/92 backdrop-blur-xl rounded-[2rem] p-8 border border-white/80 shadow-bento flex flex-col items-center text-center justify-center relative overflow-hidden group">
+              <div class="w-full max-w-[290px] mx-auto mb-3 overflow-hidden rounded-2xl">
+                <img
+                  src="./Gemini_Generated_Image_6h1gda6h1gda6h1g.jpg"
+                  alt="Logotipo Principal multipsidade - Espiral Aquarela"
+                  class="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+              <p class="font-body text-xs tracking-[0.22em] text-brand-medium uppercase font-medium mb-4">
+                Julie Santos • Psicóloga
+              </p>
+              <div class="w-10 h-[1px] bg-brand-soft mb-4"></div>
+              <p class="font-headline italic text-lg text-brand-navy/90 max-w-xs">
+                “Compreendendo a multiplicidade do ser.”
+              </p>
+              <p class="font-body text-[11px] tracking-[0.15em] text-brand-navy/60 uppercase mt-2">
+                Mais escuta • Mais presença • Mais você
+              </p>
+            </div>
+
+            <!-- Card Janela Viva para a Arte de Fundo (Andorinhas & Ondas) -->
+            <div class="relative rounded-[2rem] overflow-hidden border border-white/70 shadow-bento min-h-[230px] flex flex-col justify-end p-7 group">
+              <!-- Imagem de fundo direta sem blur para destacar a fotografia solicitada -->
+              <img
+                src="./Gemini_Generated_Image_xozbw6xozbw6xozb.jpg"
+                alt="Arte de fundo: Ondas serenamente desenhadas e andorinhas em voo"
+                class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-1000"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/35 to-transparent"></div>
+
+              <div class="relative z-10 text-white">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[10px] tracking-[0.18em] uppercase font-medium text-brand-ice mb-2.5">
+                  <span class="material-symbols-outlined text-[14px]">air</span>
+                  <span>Travessia & Liberdade</span>
+                </div>
+                <p class="font-headline text-xl sm:text-2xl font-normal leading-snug text-white mb-1">
+                  Você em todas as suas versões também importa.
+                </p>
+                <p class="font-body text-xs text-brand-soft/90 font-light">
+                  Um espaço seguro para todas as suas partes.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= A ABORDAGEM FENOMENOLÓGICA (TEXTO INTEGRAL EM JORNADA INTERATIVA) ================= -->
+    <section class="py-20 px-5 sm:px-8 relative" id="abordagem">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Cabeçalho da Seção -->
+        <div class="bg-white/90 backdrop-blur-xl rounded-[2rem] p-8 sm:p-12 lg:p-16 border border-white/80 shadow-bento">
+          <div class="max-w-3xl mx-auto text-center mb-14">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-ice border border-brand-soft/50 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-medium mb-4">
+              <span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+              Manifesto Clínico & Filosófico
+            </span>
+            <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl text-brand-navy font-normal leading-tight mb-4">
+              Uma psicologia que acolhe a sua experiência
+            </h2>
+            <p class="font-body text-sm sm:text-base text-brand-medium tracking-wide">
+              Percorra os movimentos da abordagem fenomenológica ou leia o texto completo abaixo
+            </p>
+          </div>
+
+          <!-- Barra de Progresso de Leitura Fenomenológica Interativa -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-7 mb-12">
+
+            <!-- Parágrafo 1 (Destaque de Abertura) -->
+            <div class="md:col-span-2 p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-brand-ice via-white to-brand-ice border border-brand-soft/50 flex flex-col md:flex-row items-center gap-8 justify-between">
+              <div class="flex items-center gap-5">
+                <div class="w-16 h-16 shrink-0 rounded-2xl bg-brand-navy text-white flex items-center justify-center font-headline text-2xl italic shadow-md">
+                  I
+                </div>
+                <div>
+                  <span class="font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-medium block mb-1">
+                    O Ponto de Partida
+                  </span>
+                  <p class="font-headline text-xl sm:text-2xl text-brand-navy leading-relaxed">
+                    “A abordagem fenomenológica parte de um olhar atento para a maneira como cada pessoa vive, sente e atribui significado às suas experiências.”
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Parágrafo 2: Singularidade -->
+            <article class="p-8 sm:p-9 rounded-3xl bg-brand-ice/75 hover:bg-white border border-brand-soft/40 hover:border-brand-medium/50 transition-all duration-300 shadow-xs hover:shadow-bento flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <span class="px-3.5 py-1 rounded-full bg-white border border-brand-soft/40 font-body text-[11px] font-semibold tracking-[0.16em] text-brand-medium uppercase">
+                    II • Singularidade
+                  </span>
+                  <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-navy group-hover:bg-brand-navy group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-xl">fingerprint</span>
+                  </div>
+                </div>
+                <h3 class="font-headline text-2xl text-brand-navy mb-4">
+                  Sem respostas prontas ou fórmulas universais
+                </h3>
+                <p class="font-body text-base text-brand-navy/85 leading-relaxed">
+                  Na psicoterapia, isso significa que não existem respostas prontas ou fórmulas universais. Cada pessoa possui uma história, uma maneira própria de perceber o mundo e de se relacionar consigo mesma e com os outros.
+                </p>
+              </div>
+              <div class="mt-7 pt-4 border-t border-brand-soft/30 flex items-center justify-between text-xs text-brand-medium">
+                <span>Sua história é irrepetível</span>
+                <span class="font-headline italic">Autenticidade</span>
+              </div>
+            </article>
+
+            <!-- Parágrafo 3: O Encontro Terapêutico -->
+            <article class="p-8 sm:p-9 rounded-3xl bg-brand-ice/75 hover:bg-white border border-brand-soft/40 hover:border-brand-medium/50 transition-all duration-300 shadow-xs hover:shadow-bento flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <span class="px-3.5 py-1 rounded-full bg-white border border-brand-soft/40 font-body text-[11px] font-semibold tracking-[0.16em] text-brand-medium uppercase">
+                    III • O Encontro
+                  </span>
+                  <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-navy group-hover:bg-brand-navy group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-xl">diversity_1</span>
+                  </div>
+                </div>
+                <h3 class="font-headline text-2xl text-brand-navy mb-4">
+                  Espaço de escuta, acolhimento e reflexão
+                </h3>
+                <p class="font-body text-base text-brand-navy/85 leading-relaxed">
+                  O processo terapêutico é construído a partir do encontro entre paciente e psicóloga, em um espaço de escuta, acolhimento e reflexão, no qual você pode olhar para suas vivências, reconhecer seus sentimentos, compreender suas escolhas e explorar novas possibilidades de existir.
+                </p>
+              </div>
+              <div class="mt-7 pt-4 border-t border-brand-soft/30 flex items-center justify-between text-xs text-brand-medium">
+                <span>Vínculo ético e presença</span>
+                <span class="font-headline italic">Acolhimento</span>
+              </div>
+            </article>
+
+            <!-- Parágrafo 4: Compreensão do Sentido -->
+            <article class="p-8 sm:p-9 rounded-3xl bg-brand-ice/75 hover:bg-white border border-brand-soft/40 hover:border-brand-medium/50 transition-all duration-300 shadow-xs hover:shadow-bento flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <span class="px-3.5 py-1 rounded-full bg-white border border-brand-soft/40 font-body text-[11px] font-semibold tracking-[0.16em] text-brand-medium uppercase">
+                    IV • Compreensão
+                  </span>
+                  <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-navy group-hover:bg-brand-navy group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-xl">visibility</span>
+                  </div>
+                </div>
+                <h3 class="font-headline text-2xl text-brand-navy mb-4">
+                  Para além de rótulos ou definições
+                </h3>
+                <p class="font-body text-base text-brand-navy/85 leading-relaxed">
+                  Mais do que buscar explicações ou enquadrar você em definições, a proposta é compreender sua experiência a partir daquilo que ela representa para você.
+                </p>
+              </div>
+              <div class="mt-7 pt-4 border-t border-brand-soft/30 flex items-center justify-between text-xs text-brand-medium">
+                <span>Olhar livre de pré-conceitos</span>
+                <span class="font-headline italic">Significado</span>
+              </div>
+            </article>
+
+            <!-- Parágrafo 5: O Convite -->
+            <article class="p-8 sm:p-9 rounded-3xl bg-brand-navy text-white border border-brand-navy shadow-lg flex flex-col justify-between group relative overflow-hidden">
+              <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-brand-medium/35 rounded-full blur-2xl pointer-events-none"></div>
+              <div class="relative z-10">
+                <div class="flex items-center justify-between mb-6">
+                  <span class="px-3.5 py-1 rounded-full bg-white/10 border border-white/20 font-body text-[11px] font-semibold tracking-[0.16em] text-brand-soft uppercase">
+                    V • O Convite
+                  </span>
+                  <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-brand-soft">
+                    <span class="material-symbols-outlined text-xl">explore</span>
+                  </div>
+                </div>
+                <h3 class="font-headline text-2xl text-white mb-4">
+                  Novos sentidos para estar no mundo
+                </h3>
+                <p class="font-body text-base text-brand-ice/95 leading-relaxed">
+                  É um convite para se escutar, reconhecer sua própria história e construir novos sentidos para a sua maneira de estar no mundo.
+                </p>
+              </div>
+              <div class="relative z-10 mt-7 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-brand-soft">
+                <span>Psicologia para uma vida mais inteira</span>
+                <a href="#agendamento" class="text-white font-semibold underline underline-offset-4 hover:text-brand-soft transition-colors">
+                  Aceitar o convite →
+                </a>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Botão Modo Leitura Contínua / Carta Aberta -->
+          <div class="text-center">
+            <button
+              onclick="toggleFullLetter()"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-ice hover:bg-brand-soft/30 text-brand-navy text-xs font-semibold tracking-wider uppercase border border-brand-soft/60 transition-all"
+            >
+              <span class="material-symbols-outlined text-[18px]">menu_book</span>
+              <span id="letter-btn-text">Ler em formato de Carta Contínua</span>
+            </button>
+
+            <!-- Modal/Expansão de Leitura Contínua -->
+            <div id="continuous-letter" class="hidden mt-8 max-w-3xl mx-auto text-left p-8 sm:p-12 rounded-3xl bg-[#FCFBF7] border border-brand-warm/80 shadow-inner">
+              <div class="flex items-center justify-between mb-6 pb-4 border-b border-brand-warm/50">
+                <div>
+                  <h4 class="font-headline text-2xl text-brand-navy">Uma psicologia que acolhe a sua experiência</h4>
+                  <p class="font-body text-xs text-brand-medium uppercase tracking-widest mt-1">multipsidade • Julie Santos</p>
+                </div>
+                <img src="./Gemini_Generated_Image_6h1gda6h1gda6h1g.jpg" alt="Logo" class="w-14 h-14 object-contain rounded-full"/>
+              </div>
+              <div class="space-y-5 font-headline text-lg text-brand-navy/90 leading-relaxed">
+                <p>A abordagem fenomenológica parte de um olhar atento para a maneira como cada pessoa vive, sente e atribui significado às suas experiências.</p>
+                <p>Na psicoterapia, isso significa que não existem respostas prontas ou fórmulas universais. Cada pessoa possui uma história, uma maneira própria de perceber o mundo e de se relacionar consigo mesma e com os outros.</p>
+                <p>O processo terapêutico é construído a partir do encontro entre paciente e psicóloga, em um espaço de escuta, acolhimento e reflexão, no qual você pode olhar para suas vivências, reconhecer seus sentimentos, compreender suas escolhas e explorar novas possibilidades de existir.</p>
+                <p>Mais do que buscar explicações ou enquadrar você em definições, a proposta é compreender sua experiência a partir daquilo que ela representa para você.</p>
+                <p>É um convite para se escutar, reconhecer sua própria história e construir novos sentidos para a sua maneira de estar no mundo.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= OS 4 TERRITÓRIOS (INSPIRADO NOS LIVROS DO GUIA DE MARCA) ================= -->
+    <section class="py-16 px-5 sm:px-8 relative" id="territorios">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white/88 backdrop-blur-xl rounded-[2rem] p-8 sm:p-12 border border-white/80 shadow-bento">
+
+          <!-- Coluna Esquerda: Os 4 Livros Empilhados do Guia de Marca -->
+          <div class="lg:col-span-5">
+            <span class="font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-medium block mb-2">
+              Um espaço seguro para todas as suas partes
+            </span>
+            <h2 class="font-headline text-3xl sm:text-4xl text-brand-navy font-normal mb-3">
+              Territórios de Cuidado
+            </h2>
+            <p class="font-body text-sm text-brand-navy/75 leading-relaxed mb-7">
+              Inspirado nos pilares visuais da <strong>multipsidade</strong>: clique em cada camada abaixo para explorar como a psicoterapia fenomenológica ilumina diferentes dimensões da sua vida.
+            </p>
+
+            <!-- Pilha de Livros Interativa -->
+            <div class="space-y-3" role="tablist">
+              <button
+                onclick="selectBook('saude')"
+                id="book-saude"
+                class="book-spine active w-full text-left px-6 py-4 rounded-2xl border border-brand-soft/50 shadow-xs flex items-center justify-between font-body text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase"
+              >
+                <span>01. Saúde Mental</span>
+                <span class="material-symbols-outlined text-lg">arrow_forward</span>
+              </button>
+
+              <button
+                onclick="selectBook('autoconhecimento')"
+                id="book-autoconhecimento"
+                class="book-spine w-full text-left px-6 py-4 rounded-2xl bg-brand-ice/80 text-brand-navy border border-brand-soft/50 shadow-xs flex items-center justify-between font-body text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase"
+              >
+                <span>02. Autoconhecimento</span>
+                <span class="material-symbols-outlined text-lg">arrow_forward</span>
+              </button>
+
+              <button
+                onclick="selectBook('relacoes')"
+                id="book-relacoes"
+                class="book-spine w-full text-left px-6 py-4 rounded-2xl bg-brand-ice/80 text-brand-navy border border-brand-soft/50 shadow-xs flex items-center justify-between font-body text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase"
+              >
+                <span>03. Relações</span>
+                <span class="material-symbols-outlined text-lg">arrow_forward</span>
+              </button>
+
+              <button
+                onclick="selectBook('possibilidades')"
+                id="book-possibilidades"
+                class="book-spine w-full text-left px-6 py-4 rounded-2xl bg-brand-ice/80 text-brand-navy border border-brand-soft/50 shadow-xs flex items-center justify-between font-body text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase"
+              >
+                <span>04. Possibilidades</span>
+                <span class="material-symbols-outlined text-lg">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Painel Descritivo Dinâmico -->
+          <div class="lg:col-span-7">
+            <div class="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-brand-ice via-white to-brand-soft/20 border border-brand-soft/50 min-h-[340px] flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between mb-6">
+                <span id="book-badge" class="px-4 py-1.5 rounded-full bg-brand-navy text-white text-[11px] font-semibold tracking-[0.18em] uppercase">
+                  Saúde Mental
+                </span>
+                <span id="book-icon" class="material-symbols-outlined text-3xl text-brand-medium">spa</span>
+              </div>
+
+              <div>
+                <h3 id="book-title" class="font-headline text-2xl sm:text-3xl text-brand-navy mb-4">
+                  Cuidar do que pulsa e pede escuta em você
+                </h3>
+                <p id="book-text" class="font-body text-base text-brand-navy/80 leading-relaxed mb-6">
+                  A saúde mental sob o olhar fenomenológico não é a ausência de tristeza ou angústia, mas a capacidade de habitar sua própria pele com honestidade, reconhecendo limites, acolhendo vulnerabilidades e encontrando suporte ético nas tempestades.
+                </p>
+              </div>
+
+              <div class="pt-5 border-t border-brand-soft/40 flex flex-wrap items-center justify-between gap-4 text-xs text-brand-medium">
+                <span id="book-quote" class="font-headline italic text-sm text-brand-navy">
+                  “Um espaço seguro para todas as suas partes.”
+                </span>
+                <a href="#agendamento" class="font-semibold text-brand-navy hover:text-brand-medium uppercase tracking-wider flex items-center gap-1">
+                  Conversar sobre isso <span class="material-symbols-outlined text-base">chevron_right</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ESPAÇO INTERATIVO DE PAUSA E ESCUTA ================= -->
+    <section class="py-20 px-5 sm:px-8 relative" id="pausa">
+      <div class="max-w-5xl mx-auto">
+        <div class="bg-brand-navy text-white rounded-[2.25rem] p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden border border-brand-medium/40">
+          <!-- Textura suave da arte de fundo mesclada -->
+          <img
+            src="./Gemini_Generated_Image_xozbw6xozbw6xozb.jpg"
+            alt=""
+            aria-hidden="true"
+            class="absolute inset-0 w-full h-full object-cover opacity-10 mix-blend-luminosity pointer-events-none"
+          />
+
+          <div class="relative z-10 text-center max-w-2xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-brand-soft text-[11px] font-semibold tracking-[0.2em] uppercase mb-3">
+              <span class="material-symbols-outlined text-sm">self_improvement</span>
+              <span>Experiência Interativa</span>
+            </div>
+            <h2 class="font-headline text-3xl sm:text-4xl text-white font-normal mb-3">
+              Como você se percebe neste instante?
+            </h2>
+            <p class="font-body text-sm sm:text-base text-brand-soft/90 font-light">
+              Toque na vivência que mais se aproxima do seu momento atual para receber uma reflexão fenomenológica de acolhimento.
+            </p>
+          </div>
+
+          <!-- Botões de Estado Emocional / Vivência -->
+          <div class="relative z-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10">
+            <button onclick="setMood('clareza')" id="tab-clareza" class="mood-tab px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-200 bg-white text-brand-navy shadow-md">
+              Buscando clareza
+            </button>
+            <button onclick="setMood('mudancas')" id="tab-mudancas" class="mood-tab px-5 py-2.5 rounded-full text-xs font-medium tracking-wider transition-all duration-200 bg-white/10 text-white border border-white/20 hover:bg-white/20">
+              Acolhendo mudanças
+            </button>
+            <button onclick="setMood('relacoes')" id="tab-relacoes" class="mood-tab px-5 py-2.5 rounded-full text-xs font-medium tracking-wider transition-all duration-200 bg-white/10 text-white border border-white/20 hover:bg-white/20">
+              Compreendendo relações
+            </button>
+            <button onclick="setMood('ansiedade')" id="tab-ansiedade" class="mood-tab px-5 py-2.5 rounded-full text-xs font-medium tracking-wider transition-all duration-200 bg-white/10 text-white border border-white/20 hover:bg-white/20">
+              Ansiedade e presença
+            </button>
+            <button onclick="setMood('versoes')" id="tab-versoes" class="mood-tab px-5 py-2.5 rounded-full text-xs font-medium tracking-wider transition-all duration-200 bg-white/10 text-white border border-white/20 hover:bg-white/20">
+              Múltiplas versões de mim
+            </button>
+          </div>
+
+          <!-- Painel de Reflexão + Guia de Respiração -->
+          <div class="relative z-10 bg-white/10 backdrop-blur-md rounded-3xl p-7 sm:p-10 border border-white/15">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div class="md:col-span-8">
+                <span id="mood-subtitle" class="font-body text-[11px] font-semibold tracking-[0.2em] text-brand-soft uppercase block mb-2 transition-opacity duration-200">
+                  Olhar Fenomenológico • Clareza
+                </span>
+                <h3 id="mood-title" class="font-headline text-2xl sm:text-3xl text-white mb-4 transition-opacity duration-200">
+                  Nem tudo precisa de respostas imediatas
+                </h3>
+                <p id="mood-description" class="font-body text-sm sm:text-base text-brand-ice/90 leading-relaxed mb-6 transition-opacity duration-200">
+                  Na psicoterapia fenomenológica, não apressamos explicações prontas. Olhar para a dúvida com gentileza permite que o sentido verdadeiro da sua vivência se revele no seu próprio ritmo.
+                </p>
+                <div class="flex items-center gap-2.5 text-xs text-brand-soft italic">
+                  <span class="material-symbols-outlined text-base">air</span>
+                  <span id="mood-prompt">“Permita-se escutar o que essa experiência representa para você hoje.”</span>
+                </div>
+              </div>
+
+              <!-- Círculo de Pausa e Respiração -->
+              <div class="md:col-span-4 flex flex-col items-center justify-center p-6 rounded-2xl bg-brand-navy/60 border border-white/15 text-center">
+                <div class="w-24 h-24 rounded-full bg-brand-soft/20 border border-brand-soft/40 flex items-center justify-center animate-breathing mb-3">
+                  <div class="w-14 h-14 rounded-full bg-brand-soft text-brand-navy flex items-center justify-center text-[11px] font-semibold uppercase tracking-wider shadow-glow">
+                    Pausa
+                  </div>
+                </div>
+                <span class="font-headline text-base text-white">Presença Consciente</span>
+                <span class="font-body text-[11px] text-brand-soft/80 mt-1">Inspire devagar • Solte os ombros</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PSICOTERAPIA PARA ADOLESCENTES E ADULTOS ================= -->
+    <section class="py-20 px-5 sm:px-8 relative" id="para-quem">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="bg-white/90 backdrop-blur-xl rounded-[2rem] p-8 sm:p-12 lg:p-16 border border-white/80 shadow-bento">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12">
+            <div class="lg:col-span-7">
+              <span class="font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-medium block mb-3">
+                Público & Modalidades
+              </span>
+              <h2 class="font-headline text-3xl sm:text-5xl text-brand-navy font-normal leading-tight mb-4">
+                Psicoterapia para adolescentes e adultos
+              </h2>
+              <div class="w-14 h-[1.5px] bg-brand-medium mb-4"></div>
+              <p class="font-body text-sm sm:text-base text-brand-medium uppercase tracking-[0.12em] font-medium">
+                Escuta que acolhe • Reflexão que transforma • Vida que faz mais sentido.
+              </p>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="p-6 rounded-2xl bg-brand-ice border border-brand-soft/50 flex items-center gap-4">
+                <div class="w-12 h-12 shrink-0 rounded-full bg-brand-navy text-white flex items-center justify-center">
+                  <span class="material-symbols-outlined">videocam</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-lg text-brand-navy font-semibold">Atendimento Online & Presencial</h3>
+                  <p class="font-body text-xs text-brand-navy/75 leading-relaxed">
+                    Sessões individuais com sigilo ético absoluto e acolhimento, onde quer que você esteja.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cards Adolescentes & Adultos -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <!-- Card Adolescentes -->
+            <div class="p-8 sm:p-10 rounded-3xl bg-brand-ice/70 border border-brand-soft/50 flex flex-col justify-between hover:shadow-md transition-all">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <span class="px-4 py-1.5 rounded-full bg-brand-medium text-white text-xs font-semibold tracking-wider uppercase">
+                    Adolescentes
+                  </span>
+                  <span class="material-symbols-outlined text-2xl text-brand-medium">temp_preferences_custom</span>
+                </div>
+                <h3 class="font-headline text-2xl sm:text-3xl text-brand-navy mb-4">
+                  O despertar de quem se é e a descoberta de caminhos
+                </h3>
+                <p class="font-body text-sm sm:text-base text-brand-navy/80 leading-relaxed mb-6">
+                  Um espaço de escuta livre de julgamentos onde o adolescente pode elaborar suas transformações, angústias, escolhas de futuro, relações familiares e construção da própria identidade.
+                </p>
+              </div>
+              <ul class="space-y-2.5 pt-5 border-t border-brand-soft/40 font-body text-xs sm:text-sm text-brand-navy/85">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-medium"></span>
+                  <span>Autoconhecimento, autoestima e pertencimento</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-medium"></span>
+                  <span>Ansiedade diante de escolhas e transições</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-medium"></span>
+                  <span>Relações afetivas, amizades e diálogo familiar</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Card Adultos -->
+            <div class="p-8 sm:p-10 rounded-3xl bg-brand-ice/70 border border-brand-soft/50 flex flex-col justify-between hover:shadow-md transition-all">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <span class="px-4 py-1.5 rounded-full bg-brand-navy text-white text-xs font-semibold tracking-wider uppercase">
+                    Adultos
+                  </span>
+                  <span class="material-symbols-outlined text-2xl text-brand-navy">all_inclusive</span>
+                </div>
+                <h3 class="font-headline text-2xl sm:text-3xl text-brand-navy mb-4">
+                  Reconhecer escolhas e habitar a própria história
+                </h3>
+                <p class="font-body text-sm sm:text-base text-brand-navy/80 leading-relaxed mb-6">
+                  Em meio às exigências e papéis cotidianos, a terapia oferece uma clareira para pausar, escutar seus sentimentos mais autênticos e ressignificar a forma de se relacionar consigo e com o mundo.
+                </p>
+              </div>
+              <ul class="space-y-2.5 pt-5 border-t border-brand-soft/40 font-body text-xs sm:text-sm text-brand-navy/85">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-navy"></span>
+                  <span>Crises existenciais, sentido de vida e transições</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-navy"></span>
+                  <span>Ansiedade, esgotamento emocional e limites nas relações</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-navy"></span>
+                  <span>Lutos, recomeços e acolhimento das múltiplas versões de si</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= ECOSSISTEMA @MULTIPSIDADE (INSTAGRAM HIGHLIGHTS & IDENTIDADE) ================= -->
+    <section class="py-20 px-5 sm:px-8 relative" id="destaques">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="bg-white/92 backdrop-blur-xl rounded-[2rem] p-8 sm:p-12 lg:p-16 border border-white/80 shadow-bento">
+
+          <!-- Cabeçalho estilo Perfil Instagram @multipsidade -->
+          <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 mb-10 border-b border-brand-soft/40">
+            <div class="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+              <!-- Logo Circular Oficial (#1F3A5F) -->
+              <div class="w-24 h-24 rounded-full bg-brand-navy p-1.5 shadow-lg flex flex-col items-center justify-center relative shrink-0 ring-4 ring-brand-soft/50">
+                <img
+                  src="./Gemini_Generated_Image_6h1gda6h1gda6h1g.jpg"
+                  alt="Avatar @multipsidade"
+                  class="w-14 h-14 rounded-full object-cover"
+                />
+                <span class="font-headline text-[10px] text-white tracking-tight mt-0.5">multipsidade</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 mb-1.5">
+                  <h2 class="font-headline text-2xl sm:text-3xl text-brand-navy">@multipsidade</h2>
+                  <span class="px-3 py-0.5 rounded-full bg-brand-ice border border-brand-soft/60 font-body text-[11px] font-semibold text-brand-medium">
+                    Julie Santos • Psicóloga
+                  </span>
+                </div>
+                <p class="font-body text-xs sm:text-sm text-brand-navy/80 max-w-xl leading-relaxed">
+                  Psicologia para uma vida mais inteira. • Abordagem Fenomenológica • Diferentes partes. A mesma essência.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="https://www.instagram.com/multipsidade/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-6 py-3.5 rounded-full bg-brand-navy hover:bg-brand-medium text-white text-xs font-semibold tracking-wider uppercase transition-all flex items-center gap-2 shadow-sm shrink-0"
+            >
+              <span>Acompanhar no Instagram</span>
+              <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+            </a>
+          </div>
+
+          <!-- CAPAS DE DESTAQUES DO INSTAGRAM OFICIAIS (INTERATIVAS) -->
+          <div class="mb-12">
+            <p class="font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-medium text-center mb-6">
+              Destaques Interativos — Toque nos círculos para explorar
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+
+              <!-- 1. Sobre (#1F3A5F - Coração) -->
+              <button onclick="showHighlight('sobre')" class="group flex flex-col items-center gap-2.5 focus:outline-none">
+                <div id="hl-btn-sobre" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#1F3A5F] text-white flex items-center justify-center shadow-md ring-4 ring-brand-soft/80 group-hover:scale-105 transition-all">
+                  <span class="material-symbols-outlined text-2xl sm:text-3xl">favorite</span>
+                </div>
+                <span class="font-body text-xs font-semibold text-brand-navy">Sobre</span>
+              </button>
+
+              <!-- 2. Terapia (#3E6FA3 - Balão de fala) -->
+              <button onclick="showHighlight('terapia')" class="group flex flex-col items-center gap-2.5 focus:outline-none">
+                <div id="hl-btn-terapia" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#3E6FA3] text-white flex items-center justify-center shadow-md ring-2 ring-transparent group-hover:scale-105 transition-all">
+                  <span class="material-symbols-outlined text-2xl sm:text-3xl">chat_bubble</span>
+                </div>
+                <span class="font-body text-xs font-medium text-brand-navy">Terapia</span>
+              </button>
+
+              <!-- 3. Dicas (#3E6FA3 - Broto/Planta) -->
+              <button onclick="showHighlight('dicas')" class="group flex flex-col items-center gap-2.5 focus:outline-none">
+                <div id="hl-btn-dicas" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#3E6FA3] text-white flex items-center justify-center shadow-md ring-2 ring-transparent group-hover:scale-105 transition-all">
+                  <span class="material-symbols-outlined text-2xl sm:text-3xl">spa</span>
+                </div>
+                <span class="font-body text-xs font-medium text-brand-navy">Dicas</span>
+              </button>
+
+              <!-- 4. Reflexões (#A9C7E8 - Espiral) -->
+              <button onclick="showHighlight('reflexoes')" class="group flex flex-col items-center gap-2.5 focus:outline-none">
+                <div id="hl-btn-reflexoes" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#A9C7E8]/70 text-brand-navy flex items-center justify-center shadow-md ring-2 ring-transparent group-hover:scale-105 transition-all">
+                  <span class="material-symbols-outlined text-2xl sm:text-3xl">cyclone</span>
+                </div>
+                <span class="font-body text-xs font-medium text-brand-navy">Reflexões</span>
+              </button>
+
+              <!-- 5. Agenda (#A9C7E8 - Calendário) -->
+              <button onclick="showHighlight('agenda')" class="group flex flex-col items-center gap-2.5 focus:outline-none">
+                <div id="hl-btn-agenda" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#A9C7E8] text-brand-navy flex items-center justify-center shadow-md ring-2 ring-transparent group-hover:scale-105 transition-all">
+                  <span class="material-symbols-outlined text-2xl sm:text-3xl">calendar_month</span>
+                </div>
+                <span class="font-body text-xs font-medium text-brand-navy">Agenda</span>
+              </button>
+
+            </div>
+
+            <!-- Card Dinâmico do Destaque Selecionado -->
+            <div class="mt-8 max-w-3xl mx-auto p-6 sm:p-8 rounded-3xl bg-brand-ice border border-brand-soft/60 text-center transition-all">
+              <span id="hl-tag" class="font-body text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-medium block mb-1">
+                Destaque • Sobre a Multipsidade
+              </span>
+              <h4 id="hl-title" class="font-headline text-xl sm:text-2xl text-brand-navy mb-2">
+                Julie Santos • Psicóloga Fenomenológica
+              </h4>
+              <p id="hl-desc" class="font-body text-xs sm:text-sm text-brand-navy/80 leading-relaxed">
+                A Multipsidade nasce da compreensão de que somos feitos de diferentes partes, histórias e afetos — e que cada uma dessas versões merece um lugar seguro de escuta, ciência e humanidade.
+              </p>
+            </div>
+          </div>
+
+          <!-- EXEMPLOS DE POSTS RECRIADOS FIELMENTE DO GUIA DE MARCA -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+
+            <!-- Post 1: "Compreendendo a multiplicidade do ser." -->
+            <div class="aspect-square rounded-3xl p-8 bg-gradient-to-br from-[#D6E6F9] via-[#E4ECF8] to-[#DCD6F7] border border-brand-soft/50 shadow-sm flex flex-col justify-between relative overflow-hidden group">
+              <img
+                src="./Gemini_Generated_Image_6h1gda6h1gda6h1g.jpg"
+                alt=""
+                class="absolute -right-16 -bottom-16 w-64 h-64 object-cover opacity-35 rounded-full group-hover:scale-110 transition-transform duration-700"
+              />
+              <div class="relative z-10 mt-4">
+                <h3 class="font-headline text-2xl sm:text-3xl text-brand-navy leading-snug mb-5">
+                  “Compreendendo a multiplicidade do ser.”
+                </h3>
+                <div class="w-8 h-[1.5px] bg-brand-navy mb-4"></div>
+                <p class="font-body text-[10px] font-semibold tracking-[0.18em] text-brand-navy/80 uppercase leading-relaxed">
+                  Mais escuta.<br/>
+                  Mais presença.<br/>
+                  Mais você.
+                </p>
+              </div>
+              <div class="relative z-10 pt-4">
+                <div class="font-headline text-lg text-brand-navy leading-none">multipsidade</div>
+                <div class="font-body text-[9px] tracking-[0.15em] text-brand-medium uppercase mt-0.5">Julie Santos • Psicóloga</div>
+              </div>
+            </div>
+
+            <!-- Post 2: "Psicoterapia para adolescentes e adultos" -->
+            <div class="aspect-square rounded-3xl p-8 bg-gradient-to-br from-[#F4F7FB] via-[#EFECE6] to-[#E2DDD5] border border-brand-soft/40 shadow-sm flex flex-col justify-between relative overflow-hidden group">
+              <div class="flex justify-end">
+                <span class="font-body text-xs font-medium text-brand-navy/60">1/5</span>
+              </div>
+              <div class="my-auto">
+                <h3 class="font-headline text-2xl sm:text-3xl text-brand-navy leading-snug mb-5">
+                  Psicoterapia para adolescentes e adultos
+                </h3>
+                <div class="w-8 h-[1.5px] bg-brand-navy mb-4"></div>
+                <p class="font-body text-[10px] font-semibold tracking-[0.15em] text-brand-navy/75 uppercase leading-relaxed">
+                  Escuta que acolhe.<br/>
+                  Reflexão que transforma.<br/>
+                  Vida que faz mais sentido.
+                </p>
+              </div>
+              <div class="pt-4 flex items-end justify-between">
+                <div>
+                  <div class="font-headline text-lg text-brand-navy leading-none">multipsidade</div>
+                  <div class="font-body text-[9px] tracking-[0.15em] text-brand-medium uppercase mt-0.5">Julie Santos • Psicóloga</div>
+                </div>
+                <span class="material-symbols-outlined text-brand-medium text-2xl group-hover:translate-x-1 transition-transform">spa</span>
+              </div>
+            </div>
+
+            <!-- Post 3: "Psicologia para uma vida mais inteira" -->
+            <div class="aspect-square rounded-3xl p-8 bg-white border border-brand-soft/50 shadow-sm flex flex-col items-center justify-between text-center relative overflow-hidden group">
+              <div class="mt-4">
+                <p class="font-body text-[11px] font-semibold tracking-[0.22em] text-brand-navy uppercase leading-relaxed">
+                  Psicologia<br/>
+                  para uma vida<br/>
+                  mais inteira.
+                </p>
+                <div class="w-8 h-[1px] bg-brand-medium mx-auto mt-4"></div>
+              </div>
+
+              <div class="w-24 h-24 rounded-full overflow-hidden border border-brand-soft/40 p-1 flex items-center justify-center group-hover:rotate-45 transition-transform duration-700">
+                <img src="./Gemini_Generated_Image_6h1gda6h1gda6h1g.jpg" alt="Espiral Multipsidade" class="w-full h-full object-cover scale-125"/>
+              </div>
+
+              <div class="pb-2">
+                <div class="font-headline text-xl text-brand-navy leading-none">multipsidade</div>
+                <div class="font-body text-[9px] tracking-[0.15em] text-brand-medium uppercase mt-1">Julie Santos • Psicóloga</div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= DÚVIDAS FREQUENTES & CONVITE AO AGENDAMENTO ================= -->
+    <section class="py-20 px-5 sm:px-8 relative" id="agendamento">
+      <div class="max-w-5xl mx-auto">
+
+        <!-- FAQ Accordion -->
+        <div class="bg-white/90 backdrop-blur-xl rounded-[2rem] p-8 sm:p-12 border border-white/80 shadow-bento mb-12">
+          <div class="text-center max-w-xl mx-auto mb-10">
+            <span class="font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-medium block mb-2">
+              Dúvidas Frequentes
+            </span>
+            <h2 class="font-headline text-3xl sm:text-4xl text-brand-navy font-normal">
+              Sobre o Processo Terapêutico
+            </h2>
+          </div>
+
+          <div class="space-y-4">
+            <details class="group bg-brand-ice/70 rounded-2xl p-6 border border-brand-soft/50 cursor-pointer transition-all" open>
+              <summary class="flex items-center justify-between font-headline text-lg sm:text-xl text-brand-navy list-none">
+                <span>Como funciona o primeiro encontro na abordagem fenomenológica?</span>
+                <span class="material-symbols-outlined text-brand-medium group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <p class="font-body text-sm text-brand-navy/80 leading-relaxed mt-4 pt-4 border-t border-brand-soft/40">
+                O primeiro encontro é um espaço de acolhimento e escuta livre de fórmulas prontas. Conversamos sobre o que trouxe você até aqui, como você tem vivido este momento e combinamos juntos os detalhes práticos das sessões (horários, frequência e formato).
+              </p>
+            </details>
+
+            <details class="group bg-brand-ice/70 rounded-2xl p-6 border border-brand-soft/50 cursor-pointer transition-all">
+              <summary class="flex items-center justify-between font-headline text-lg sm:text-xl text-brand-navy list-none">
+                <span>O que significa não buscar apenas explicações ou rótulos?</span>
+                <span class="material-symbols-outlined text-brand-medium group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <p class="font-body text-sm text-brand-navy/80 leading-relaxed mt-4 pt-4 border-t border-brand-soft/40">
+                Significa que você não será reduzido a um diagnóstico ou enquadrado em definições genéricas. Na fenomenologia, olhamos atentamente para a maneira singular como você sente, vive e atribui sentido à sua própria história.
+              </p>
+            </details>
+
+            <details class="group bg-brand-ice/70 rounded-2xl p-6 border border-brand-soft/50 cursor-pointer transition-all">
+              <summary class="flex items-center justify-between font-headline text-lg sm:text-xl text-brand-navy list-none">
+                <span>Como agendar uma sessão para adolescente ou adulto?</span>
+                <span class="material-symbols-outlined text-brand-medium group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <p class="font-body text-sm text-brand-navy/80 leading-relaxed mt-4 pt-4 border-t border-brand-soft/40">
+                Você pode clicar no botão de agendamento abaixo ou entrar em contato diretamente pelo Instagram <strong>@multipsidade</strong> para verificar a disponibilidade de horários na agenda.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Card Final de Convite -->
+        <div class="rounded-[2.25rem] overflow-hidden relative shadow-2xl border border-white/60">
+          <img
+            src="./Gemini_Generated_Image_xozbw6xozbw6xozb.jpg"
+            alt="Fundo artístico de ondas e andorinhas"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-brand-navy/95 via-brand-navy/90 to-brand-navy/75 backdrop-blur-[2px]"></div>
+
+          <div class="relative z-10 p-8 sm:p-14 lg:p-16 text-center max-w-3xl mx-auto text-white">
+            <div class="w-16 h-16 rounded-full bg-white p-1 mx-auto mb-6 shadow-lg">
+              <img src="./Gemini_Generated_Image_6h1gda6h1gda6h1g.jpg" alt="Logo Multipsidade" class="w-full h-full object-cover rounded-full scale-125"/>
+            </div>
+
+            <span class="font-body text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-soft block mb-3">
+              Múltiplas versões. Mais vida.
+            </span>
+
+            <h2 class="font-headline text-3xl sm:text-5xl text-white font-normal leading-tight mb-6">
+              É um convite para se escutar e construir novos sentidos.
+            </h2>
+
+            <p class="font-body text-sm sm:text-base text-brand-ice/90 leading-relaxed mb-9 max-w-xl mx-auto">
+              Entre em contato para agendar sua primeira conversa com <strong>Julie Santos • Psicóloga</strong> e iniciar seu processo terapêutico.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="https://www.instagram.com/multipsidade/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-8 py-4 rounded-full bg-white text-brand-navy hover:bg-brand-ice font-body text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all shadow-lg flex items-center gap-2.5"
+              >
+                <span class="material-symbols-outlined text-[19px]">chat</span>
+                <span>Agendar via @multipsidade</span>
+              </a>
+              <a
+                href="https://www.instagram.com/multipsidade/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-7 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 font-body text-xs sm:text-sm font-medium tracking-wider uppercase transition-all flex items-center gap-2"
+              >
+                <span>Visitar Instagram</span>
+                <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="w-full bg-brand-navy text-brand-ice border-t border-brand-medium/30 mt-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 flex flex-col md:flex-row justify-between items-start gap-10">
+
+      <!-- Marca & Assinatura -->
+      <div class="max-w-sm">
+        <div class="flex items-center gap-3.5 mb-4">
+          <div class="w-11 h-11 rounded-full bg-white p-0.5 overflow-hidden flex items-center justify-center">
+            <img src="./Gemini_Generated_Image_6h1gda6h1gda6h1g.jpg" alt="multipsidade" class="w-full h-full object-cover scale-125"/>
+          </div>
+          <div>
+            <div class="font-headline text-2xl text-white leading-none">multipsidade</div>
+            <div class="font-body text-[10px] tracking-[0.2em] text-brand-soft uppercase mt-1">Julie Santos • Psicóloga</div>
+          </div>
+        </div>
+        <p class="font-headline italic text-base text-brand-soft mb-2">
+          “Diferentes partes. A mesma essência.”
+        </p>
+        <p class="font-body text-xs text-brand-soft/75 leading-relaxed">
+          Uma psicologia que acolhe a sua experiência. Psicoterapia fenomenológica para adolescentes e adultos.
+        </p>
+      </div>
+
+      <!-- Links de Navegação -->
+      <div>
+        <h4 class="font-headline text-base text-white mb-3">Navegação</h4>
+        <ul class="space-y-2 font-body text-xs text-brand-soft/80">
+          <li><a href="#inicio" class="hover:text-white transition-colors">Início</a></li>
+          <li><a href="#abordagem" class="hover:text-white transition-colors">A Abordagem Fenomenológica</a></li>
+          <li><a href="#territorios" class="hover:text-white transition-colors">Territórios de Cuidado</a></li>
+          <li><a href="#pausa" class="hover:text-white transition-colors">Espaço de Pausa e Escuta</a></li>
+          <li><a href="#para-quem" class="hover:text-white transition-colors">Adolescentes e Adultos</a></li>
+        </ul>
+      </div>
+
+      <!-- Paleta & Essência -->
+      <div>
+        <h4 class="font-headline text-base text-white mb-3">Canais & Contato</h4>
+        <ul class="space-y-2 font-body text-xs text-brand-soft/80 mb-4">
+          <li>
+            <a href="https://www.instagram.com/multipsidade/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm">photo_camera</span>
+              Instagram: @multipsidade
+            </a>
+          </li>
+          <li class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-sm">verified</span>
+            Atendimento ético e sigiloso
+          </li>
+        </ul>
+        <!-- Swatches da Paleta Oficial -->
+        <div class="flex items-center gap-2" title="Paleta Oficial Multipsidade">
+          <span class="w-5 h-5 rounded-full bg-[#1F3A5F] border border-white/40" title="#1F3A5F"></span>
+          <span class="w-5 h-5 rounded-full bg-[#3E6FA3] border border-white/40" title="#3E6FA3"></span>
+          <span class="w-5 h-5 rounded-full bg-[#A9C7E8] border border-white/40" title="#A9C7E8"></span>
+          <span class="w-5 h-5 rounded-full bg-[#F4F7FB] border border-white/40" title="#F4F7FB"></span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-[11px] text-brand-soft/60 font-body">
+      <div>© multipsidade • Julie Santos — Psicóloga. Todos os direitos reservados.</div>
+      <div class="mt-2 sm:mt-0 uppercase tracking-[0.15em]">Múltiplas versões. Mais vida.</div>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPTS INTERATIVOS ================= -->
+  <script>
+    // 1. Interação dos 4 Livros do Guia de Marca (Saúde Mental, Autoconhecimento, Relações, Possibilidades)
+    const booksData = {
+      saude: {
+        badge: "01 • Saúde Mental",
+        icon: "spa",
+        title: "Cuidar do que pulsa e pede escuta em você",
+        text: "A saúde mental sob o olhar fenomenológico não é a ausência de tristeza ou angústia, mas a capacidade de habitar sua própria pele com honestidade, reconhecendo limites, acolhendo vulnerabilidades e encontrando suporte ético nas travessias.",
+        quote: "“Um espaço seguro para todas as suas partes.”"
+      },
+      autoconhecimento: {
+        badge: "02 • Autoconhecimento",
+        icon: "self_improvement",
+        title: "Reconhecer sua própria história e seus sentimentos",
+        text: "Cada pessoa possui uma maneira própria de perceber o mundo. O autoconhecimento na fenomenologia nasce quando você se escuta sem máscaras e compreende o significado que cada vivência tem para a sua existência.",
+        quote: "“Diferentes partes. A mesma essência.”"
+      },
+      relacoes: {
+        badge: "03 • Relações",
+        icon: "diversity_1",
+        title: "A maneira de se relacionar consigo e com os outros",
+        text: "Existir é sempre coexistir. Na terapia, olhamos atentamente para os seus vínculos, afetos e fronteiras, compreendendo como você se faz presente nas relações sem precisar apagar quem você é.",
+        quote: "“Você em todas as suas versões também importa.”"
+      },
+      possibilidades: {
+        badge: "04 • Possibilidades",
+        icon: "flight_takeoff",
+        title: "Explorar novas possibilidades de existir",
+        text: "Quando compreendemos nossas escolhas e acolhemos nossa história, abrimos espaço para o novo. A psicoterapia é um convite vivo para construir novos sentidos para a sua maneira de estar no mundo.",
+        quote: "“Múltiplas versões. Mais vida.”"
+      }
+    };
+
+    function selectBook(key) {
+      const keys = ['saude', 'autoconhecimento', 'relacoes', 'possibilidades'];
+      keys.forEach(k => {
+        const btn = document.getElementById(`book-${k}`);
+        if (btn) {
+          btn.classList.remove('active', 'bg-brand-navy', 'text-white');
+          btn.classList.add('bg-brand-ice/80', 'text-brand-navy');
+        }
+      });
+
+      const activeBtn = document.getElementById(`book-${key}`);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+        activeBtn.classList.remove('bg-brand-ice/80', 'text-brand-navy');
+      }
+
+      const item = booksData[key];
+      if (item) {
+        document.getElementById('book-badge').innerText = item.badge;
+        document.getElementById('book-icon').innerText = item.icon;
+        document.getElementById('book-title').innerText = item.title;
+        document.getElementById('book-text').innerText = item.text;
+        document.getElementById('book-quote').innerText = item.quote;
+      }
+    }
+
+    // 2. Interação "Como você se percebe neste instante?"
+    const moodData = {
+      clareza: {
+        subtitle: "Olhar Fenomenológico • Clareza",
+        title: "Nem tudo precisa de respostas imediatas",
+        description: "Na psicoterapia fenomenológica, não apressamos explicações prontas. Olhar para a dúvida com gentileza permite que o sentido verdadeiro da sua vivência se revele no seu próprio ritmo.",
+        prompt: "“Permita-se escutar o que essa experiência representa para você hoje.”"
+      },
+      mudancas: {
+        subtitle: "Olhar Fenomenológico • Mudanças",
+        title: "Acolhendo o movimento de se transformar",
+        description: "Transições despertam estranhamento porque desorganizam o que parecia fixo. Na escuta clínica, você encontra chão seguro para compreender suas escolhas e explorar novas possibilidades de existir.",
+        prompt: "“Diferentes partes. A mesma essência.”"
+      },
+      relacoes: {
+        subtitle: "Olhar Fenomenológico • Relações",
+        title: "O encontro consigo e com o outro",
+        description: "Olhar para a maneira como você se relaciona consigo mesma e com os outros ajuda a reconhecer onde você floresce e onde tem silenciado suas próprias necessidades.",
+        prompt: "“Mais escuta, mais presença, mais você.”"
+      },
+      ansiedade: {
+        subtitle: "Olhar Fenomenológico • Ansiedade e Presença",
+        title: "Retornar para o chão do presente",
+        description: "Quando o pensamento corre para longe tentando controlar o amanhã, o corpo sente o peso. Respire fundo: a psicoterapia é uma pausa para reconhecer seus sentimentos aqui e agora.",
+        prompt: "“Um espaço de escuta, acolhimento e reflexão.”"
+      },
+      versoes: {
+        subtitle: "Olhar Fenomenológico • Multiplicidade",
+        title: "Você não cabe em definições estreitas",
+        description: "Mais do que enquadrar você em rótulos, a proposta da Multipsidade é acolher todas as suas versões e construir novos sentidos para uma vida mais inteira.",
+        prompt: "“Você em todas as suas versões também importa.”"
+      }
+    };
+
+    function setMood(moodKey) {
+      const tabs = document.querySelectorAll('.mood-tab');
+      tabs.forEach(tab => {
+        tab.classList.remove('bg-white', 'text-brand-navy', 'shadow-md', 'font-semibold');
+        tab.classList.add('bg-white/10', 'text-white', 'border', 'border-white/20', 'font-medium');
+      });
+
+      const activeTab = document.getElementById(`tab-${moodKey}`);
+      if (activeTab) {
+        activeTab.classList.remove('bg-white/10', 'text-white', 'border', 'border-white/20', 'font-medium');
+        activeTab.classList.add('bg-white', 'text-brand-navy', 'shadow-md', 'font-semibold');
+      }
+
+      const current = moodData[moodKey];
+      if (current) {
+        const sub = document.getElementById('mood-subtitle');
+        const tit = document.getElementById('mood-title');
+        const desc = document.getElementById('mood-description');
+        const prm = document.getElementById('mood-prompt');
+
+        sub.style.opacity = '0';
+        tit.style.opacity = '0';
+        desc.style.opacity = '0';
+
+        setTimeout(() => {
+          sub.innerText = current.subtitle;
+          tit.innerText = current.title;
+          desc.innerText = current.description;
+          prm.innerText = current.prompt;
+
+          sub.style.opacity = '1';
+          tit.style.opacity = '1';
+          desc.style.opacity = '1';
+        }, 160);
+      }
+    }
+
+    // 3. Destaques do Instagram (@multipsidade)
+    const highlightsData = {
+      sobre: {
+        tag: "Destaque • Sobre",
+        title: "Julie Santos • Psicóloga Fenomenológica",
+        desc: "A Multipsidade nasce da compreensão de que somos feitos de diferentes partes, histórias e afetos — e que cada uma dessas versões merece um lugar seguro de escuta, ciência e humanidade."
+      },
+      terapia: {
+        tag: "Destaque • Terapia",
+        title: "Como funciona a Psicoterapia Fenomenológica",
+        desc: "Um encontro construído entre paciente e psicóloga, sem fórmulas prontas. Um espaço ético para adolescentes e adultos olharem para suas vivências e construírem novos sentidos."
+      },
+      dicas: {
+        tag: "Destaque • Dicas & Cuidado",
+        title: "Pequenas pausas para uma vida mais inteira",
+        desc: "Cultivar a autoescuta no cotidiano, respeitar o próprio ritmo emocional e lembrar que sentir faz parte da nossa condição humana."
+      },
+      reflexoes: {
+        tag: "Destaque • Reflexões",
+        title: "Compreendendo a multiplicidade do ser",
+        desc: "Mais do que buscar explicações ou enquadrar você em definições, a proposta é compreender sua experiência a partir daquilo que ela representa para você."
+      },
+      agenda: {
+        tag: "Destaque • Agenda",
+        title: "Sessões Online e Presenciais",
+        desc: "Agenda aberta para adolescentes e adultos. Entre em contato pelo link do perfil @multipsidade para consultar horários disponíveis."
+      }
+    };
+
+    function showHighlight(key) {
+      const keys = ['sobre', 'terapia', 'dicas', 'reflexoes', 'agenda'];
+      keys.forEach(k => {
+        const el = document.getElementById(`hl-btn-${k}`);
+        if (el) {
+          el.classList.remove('ring-4', 'ring-brand-soft/80', 'scale-105');
+          el.classList.add('ring-2', 'ring-transparent');
+        }
+      });
+
+      const active = document.getElementById(`hl-btn-${key}`);
+      if (active) {
+        active.classList.remove('ring-2', 'ring-transparent');
+        active.classList.add('ring-4', 'ring-brand-soft/80', 'scale-105');
+      }
+
+      const data = highlightsData[key];
+      if (data) {
+        document.getElementById('hl-tag').innerText = data.tag;
+        document.getElementById('hl-title').innerText = data.title;
+        document.getElementById('hl-desc').innerText = data.desc;
+      }
+    }
+
+    // 4. Alternar Carta Contínua
+    function toggleFullLetter() {
+      const box = document.getElementById('continuous-letter');
+      const btnText = document.getElementById('letter-btn-text');
+      if (box.classList.contains('hidden')) {
+        box.classList.remove('hidden');
+        btnText.innerText = 'Ocultar Carta Contínua';
+      } else {
+        box.classList.add('hidden');
+        btnText.innerText = 'Ler em formato de Carta Contínua';
+      }
+    }
+
+    // 5. Alternar Modo Contemplação da Arte de Fundo
+    let artMode = false;
+    function toggleArtMode() {
+      artMode = !artMode;
+      document.body.classList.toggle('art-focus-mode', artMode);
+      const label = document.getElementById('art-toggle-label');
+      label.innerText = artMode ? 'Suavizar Fundo para Leitura' : 'Realçar Arte de Fundo';
+    }
+  </script>
+</body>
+</html>
+
